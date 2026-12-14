@@ -1,16 +1,27 @@
-## Hi there 👋
+# nik3310.
 
-<!--
-**Nik3310/Nik3310** is a ✨ _special_ ✨ repository because its `README.md` (this file) appears on your GitHub profile.
+IT student / Developer / Linux enthusiast
 
-Here are some ideas to get you started:
+Creating things I wish existed.
 
-- 🔭 I’m currently working on ...
-- 🌱 I’m currently learning ...
-- 👯 I’m looking to collaborate on ...
-- 🤔 I’m looking for help with ...
-- 💬 Ask me about ...
-- 📫 How to reach me: ...
-- 😄 Pronouns: ...
-- ⚡ Fun fact: ...
--->
+![Overview](assets/profile.svg)
+
+### SeqLinux
+
+An Arch-based Linux distribution.
+
+[Repository](https://github.com/SeqLinux/seqlinux) · 0 stars · No published release
+
+### Projects
+
+- [Stream32-ESP-Player](https://github.com/Nik3310/Stream32-ESP-Player) — MP3 player for ESP32 with a TFT display
+- [NikRadofemPlayer-Site](https://github.com/Nik3310/NikRadofemPlayer-Site) — Online site for radio NikRadofem, made for online listening 
+- [Desktop-Pet-KawKaw](https://github.com/Nik3310/Desktop-Pet-KawKaw) — Animated desktop pet of Kawkaw from Deltarune
+
+### Technologies
+
+QML · Python · C++ · HTML · Shell · JavaScript · Lua · CSS
+
+---
+
+<sub>Automatically maintained by SeqProfile.</sub>
