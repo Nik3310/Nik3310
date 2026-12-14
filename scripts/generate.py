@@ -37,13 +37,13 @@ except HTTPError as ex:
     if ex.code!=404: raise
 Path("assets").mkdir(exist_ok=True)
 def link_image(name, url, key):
-    width=max(90,len(name)*13+36)
-    svg=f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="25"><text x="0" y="18" font-family="system-ui,sans-serif" font-size="16" font-weight="600" fill="{accent}">{e(name)} →</text></svg>'
+    width=max(120,len(name)*16+64)
+    svg=f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="25"><text x="0" y="18" font-family="system-ui,sans-serif" font-size="16" font-weight="600" fill="{accent}">{e(name)}</text><path d="M{width-28} 12 H{width-12} M{width-18} 6 L{width-12} 12 L{width-18} 18" fill="none" stroke="{accent}" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>'
     Path(f"assets/{key}.svg").write_text(svg,encoding="utf-8")
     return f'[![{e(name)}](assets/{key}.svg)]({url})'
 lines=["<div align=\"center\"><img width=\"100%\" src=\"assets/header-v12.svg\" alt=\"Nik3310 — Developer, Linux enthusiast\" /></div>","","### Featured project","",f'[<img width="100%" src="assets/featured-v12.svg" alt="SeqLinux — featured project" />]({seq["html_url"]})', "", f"Release: {release} · {seq['stargazers_count']} stars","","---","","### Recent projects",""]
 for i,r in enumerate(active[:5]):
-    lines.extend([link_image(r["name"],r["html_url"],f"project-{i}")+"  ",f"{e(r['description'] or 'Software project')} · {e(r['language'] or 'Mixed languages')}",""])
+    lines.extend([link_image(r["name"],r["html_url"],f"project-v13-{i}")+"  ",f"{e(r['description'] or 'Software project')} · {e(r['language'] or 'Mixed languages')}",""])
 lines+=["---","","### Technologies","","<div align=\"center\"><img width=\"100%\" src=\"assets/languages-v12.svg\" alt=\"Languages by source code size\" /></div>","","<div align=\"center\"><sub>Automatically maintained by AutoProfile</sub></div>",""]
 Path("README.md").write_text("\n".join(lines),encoding="utf-8")
 Path("assets").mkdir(exist_ok=True)
