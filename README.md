@@ -1,4 +1,4 @@
-<div align="center"><img width="100%" src="assets/header-v14.svg" alt="Nik3310 — Developer, Linux enthusiast" /></div>
+<div align="center"><img width="100%" src="assets/header-v16.svg" alt="Nik3310 — Developer, Linux enthusiast" /></div>
 
 ### Featured project
 
@@ -10,11 +10,9 @@ Release: No published release · 0 stars
 
 ### Recent projects
 
-[<img width="100%" src="assets/project-card-v15-0.svg" alt="Stream32-ESP-Player" />](https://github.com/Nik3310/Stream32-ESP-Player)
-
-[<img width="100%" src="assets/project-card-v15-1.svg" alt="NikRadofemPlayer-Site" />](https://github.com/Nik3310/NikRadofemPlayer-Site)
-
-[<img width="100%" src="assets/project-card-v15-2.svg" alt="Desktop-Pet-KawKaw" />](https://github.com/Nik3310/Desktop-Pet-KawKaw)
+[<img width="100%" src="assets/project-card-v15-0.svg" alt="Stream32-ESP-Player" />](https://github.com/Nik3310/Stream32-ESP-Player)  
+[<img width="100%" src="assets/project-card-v15-1.svg" alt="NikRadofemPlayer-Site" />](https://github.com/Nik3310/NikRadofemPlayer-Site)  
+[<img width="100%" src="assets/project-card-v15-2.svg" alt="Desktop-Pet-KawKaw" />](https://github.com/Nik3310/Desktop-Pet-KawKaw)  
 
 ---
 
