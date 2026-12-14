@@ -10,14 +10,11 @@ Release: No published release · 0 stars
 
 ### Recent projects
 
-[![Stream32-ESP-Player](assets/project-v13-0.svg)](https://github.com/Nik3310/Stream32-ESP-Player)  
-MP3 player for ESP32 with a TFT display · C++
+[<img width="100%" src="assets/project-card-v15-0.svg" alt="Stream32-ESP-Player" />](https://github.com/Nik3310/Stream32-ESP-Player)
 
-[![NikRadofemPlayer-Site](assets/project-v13-1.svg)](https://github.com/Nik3310/NikRadofemPlayer-Site)  
-Online site for radio NikRadofem, made for online listening  · HTML
+[<img width="100%" src="assets/project-card-v15-1.svg" alt="NikRadofemPlayer-Site" />](https://github.com/Nik3310/NikRadofemPlayer-Site)
 
-[![Desktop-Pet-KawKaw](assets/project-v13-2.svg)](https://github.com/Nik3310/Desktop-Pet-KawKaw)  
-Animated desktop pet of Kawkaw from Deltarune · Python
+[<img width="100%" src="assets/project-card-v15-2.svg" alt="Desktop-Pet-KawKaw" />](https://github.com/Nik3310/Desktop-Pet-KawKaw)
 
 ---
 
