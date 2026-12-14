@@ -1,4 +1,4 @@
-<div align="center"><img width="100%" src="assets/header-v12.svg" alt="Nik3310 — Developer, Linux enthusiast" /></div>
+<div align="center"><img width="100%" src="assets/header-v14.svg" alt="Nik3310 — Developer, Linux enthusiast" /></div>
 
 ### Featured project
 
