@@ -51,8 +51,8 @@ def project_card(repo, key):
     return f'[<img width="100%" src="assets/{key}.svg" alt="{e(name)}" />]({repo["html_url"]})'
 lines=["<div align=\"center\"><img width=\"100%\" src=\"assets/header-v16.svg\" alt=\"Nik3310 — Developer, Linux enthusiast\" /></div>","","### Featured project","",f'[<img width="100%" src="assets/featured-v12.svg" alt="SeqLinux — featured project" />]({seq["html_url"]})', "", f"Release: {release} · {seq['stargazers_count']} stars","","---","","### Recent projects",""]
 for i,r in enumerate(active[:5]):
-    lines.extend([project_card(r,f"project-card-v15-{i}"),""])
-lines+=["---","","### Technologies","","<div align=\"center\"><img width=\"100%\" src=\"assets/languages-v12.svg\" alt=\"Languages by source code size\" /></div>","","<div align=\"center\"><sub>Automatically maintained by AutoProfile</sub></div>",""]
+    lines.append(project_card(r,f"project-card-v15-{i}")+"  ")
+lines+=["","---","","### Technologies","","<div align=\"center\"><img width=\"100%\" src=\"assets/languages-v12.svg\" alt=\"Languages by source code size\" /></div>","","<div align=\"center\"><sub>Automatically maintained by AutoProfile</sub></div>",""]
 Path("README.md").write_text("\n".join(lines),encoding="utf-8")
 Path("assets").mkdir(exist_ok=True)
 def start(h):
