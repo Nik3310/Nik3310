@@ -35,15 +35,30 @@ try:
     release=f"[{e(rel['tag_name'])}]({rel['html_url']})"
 except HTTPError as ex:
     if ex.code!=404: raise
-lines=["# nik3310.","","IT student / Developer / Linux enthusiast","","Creating things I wish existed.","","![Overview](assets/profile.svg)","","### SeqLinux","","An Arch-based Linux distribution.","",f"[Repository]({seq['html_url']}) · {seq['stargazers_count']} stars · {release}","","### Projects",""]
+lines=["<div align=\"center\">","","![Nik3310 — Developer, Linux enthusiast](assets/profile.svg)","","</div>","","### 01 / Featured project","","**[SeqLinux](https://github.com/SeqLinux/seqlinux)**","","An Arch-based Linux distribution.","",f"Release: {release} · {seq['stargazers_count']} stars","","---","","### 02 / Recent projects",""]
 for r in active[:5]:
-    lines.append(f"- [{e(r['name'])}]({r['html_url']}) — {e(r['description'] or r['language'] or 'Project')}")
-lines+=["","### Technologies",""," · ".join(e(k) for k,v in langs.most_common(8)) or "No language data","","---","","<sub>Automatically maintained by SeqProfile.</sub>",""]
+    lines.extend([f"**[{e(r['name'])}]({r['html_url']})**",f"<br>{e(r['description'] or 'Software project')} · {e(r['language'] or 'Mixed languages')}",""])
+lines+=["---","","### 03 / Technologies","","![Languages by source code size](assets/languages.svg)","","<div align=\"center\"><sub>Automatically maintained by AutoProfile</sub></div>",""]
 Path("README.md").write_text("\n".join(lines),encoding="utf-8")
-svg=['<svg xmlns="http://www.w3.org/2000/svg" width="720" height="100" viewBox="0 0 720 100">','<rect width="720" height="100" rx="8" fill="#161b22"/>']
+Path("assets").mkdir(exist_ok=True)
+def start(h):
+    return [f'<svg xmlns="http://www.w3.org/2000/svg" width="720" height="{h}" viewBox="0 0 720 {h}"><rect x="1" y="1" width="718" height="{h-2}" rx="12" fill="#161b22" stroke="#30363d"/>']
+def label(x,y,t,size=13,color="#b9c0ca",anchor="start",weight="400"):
+    return f'<text x="{x}" y="{y}" text-anchor="{anchor}" font-family="system-ui,sans-serif" font-size="{size}" font-weight="{weight}" fill="{color}">{e(t)}</text>'
+svg=start(202)
+svg += [f'<rect x="25" y="25" width="4" height="50" rx="2" fill="{accent}"/>',label(43,49,"nik3310.",32,"#e6edf3",weight="700"),label(44,72,"Developer / Linux enthusiast / IT student",14),label(695,36,"AUTO / PROFILE",10,accent,"end"),label(26,104,"Creating things I wish existed.",15,accent),'<path d="M25 121 H695" stroke="#30363d"/>']
 for i,(v,l) in enumerate([(sum(r["stargazers_count"] for r in repos),"Project stars"),(u["public_repos"],"Public repositories"),(u["followers"],"Followers")]):
     x=120+240*i
-    svg.append(f'<text x="{x}" y="45" text-anchor="middle" font-family="sans-serif" font-size="29" fill="{accent}">{v}</text><text x="{x}" y="73" text-anchor="middle" font-family="sans-serif" font-size="13" fill="#b9c0ca">{l}</text>')
-svg.append(f'<path d="M16 98 H704" stroke="{accent}" stroke-width="2"/></svg>')
-Path("assets").mkdir(exist_ok=True)
+    svg.extend([label(x,157,v,25,accent,"middle","600"),label(x,179,l,12,"#b9c0ca","middle")])
+    if i<2: svg.append(f'<path d="M{240*(i+1)} 136 v48" stroke="#30363d"/>')
+svg.append("</svg>")
 Path("assets/profile.svg").write_text("".join(svg),encoding="utf-8")
+top=langs.most_common(6)
+total=sum(langs.values()) or 1
+svg=start(46+len(top)*28)
+svg.append(label(24,27,"LANGUAGES / BY SOURCE SIZE",11,accent))
+for i,(k,v) in enumerate(top):
+    y=43+i*28
+    svg.extend([label(24,y+12,k,13,"#e6edf3"),f'<rect x="175" y="{y+3}" width="450" height="8" rx="4" fill="#30363d"/>',f'<rect x="175" y="{y+3}" width="{450*v/total:.2f}" height="8" rx="4" fill="{accent}"/>',label(695,y+12,f"{100*v/total:.1f}%",12,"#b9c0ca","end")])
+svg.append("</svg>")
+Path("assets/languages.svg").write_text("".join(svg),encoding="utf-8")
