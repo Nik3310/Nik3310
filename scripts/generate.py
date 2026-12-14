@@ -37,14 +37,14 @@ except HTTPError as ex:
     if ex.code!=404: raise
 Path("assets").mkdir(exist_ok=True)
 def link_image(name, url, key):
-    width=max(70,len(name)*9+20)
+    width=max(90,len(name)*13+36)
     svg=f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="25"><text x="0" y="18" font-family="system-ui,sans-serif" font-size="16" font-weight="600" fill="{accent}">{e(name)} →</text></svg>'
     Path(f"assets/{key}.svg").write_text(svg,encoding="utf-8")
     return f'[![{e(name)}](assets/{key}.svg)]({url})'
-lines=["<div align=\"center\">","","![Nik3310 — Developer, Linux enthusiast](assets/profile.svg)","","</div>","","### Featured project","",link_image("SeqLinux",seq["html_url"],"featured"),"","An Arch-based Linux distribution.","",f"Release: {release} · {seq['stargazers_count']} stars","","---","","### Recent projects",""]
+lines=["<div align=\"center\"><img width=\"100%\" src=\"assets/header-v12.svg\" alt=\"Nik3310 — Developer, Linux enthusiast\" /></div>","","### Featured project","",f'[<img width="100%" src="assets/featured-v12.svg" alt="SeqLinux — featured project" />]({seq["html_url"]})', "", f"Release: {release} · {seq['stargazers_count']} stars","","---","","### Recent projects",""]
 for i,r in enumerate(active[:5]):
-    lines.extend([link_image(r["name"],r["html_url"],f"project-{i}"),"",f"{e(r['description'] or 'Software project')} · {e(r['language'] or 'Mixed languages')}",""])
-lines+=["---","","### Technologies","","![Languages by source code size](assets/languages.svg)","","<div align=\"center\"><sub>Automatically maintained by AutoProfile</sub></div>",""]
+    lines.extend([link_image(r["name"],r["html_url"],f"project-{i}")+"  ",f"{e(r['description'] or 'Software project')} · {e(r['language'] or 'Mixed languages')}",""])
+lines+=["---","","### Technologies","","<div align=\"center\"><img width=\"100%\" src=\"assets/languages-v12.svg\" alt=\"Languages by source code size\" /></div>","","<div align=\"center\"><sub>Automatically maintained by AutoProfile</sub></div>",""]
 Path("README.md").write_text("\n".join(lines),encoding="utf-8")
 Path("assets").mkdir(exist_ok=True)
 def start(h):
@@ -58,7 +58,7 @@ for i,(v,l) in enumerate([(sum(r["stargazers_count"] for r in repos),"Project st
     svg.extend([label(x,157,v,25,accent,"middle","600"),label(x,179,l,12,"#b9c0ca","middle")])
     if i<2: svg.append(f'<path d="M{240*(i+1)} 136 v48" stroke="#30363d"/>')
 svg.append("</svg>")
-Path("assets/profile.svg").write_text("".join(svg),encoding="utf-8")
+Path("assets/header-v12.svg").write_text("".join(svg),encoding="utf-8")
 top=langs.most_common(6)
 total=sum(langs.values()) or 1
 svg=start(46+len(top)*28)
@@ -67,4 +67,9 @@ for i,(k,v) in enumerate(top):
     y=43+i*28
     svg.extend([label(24,y+12,k,13,"#e6edf3"),f'<rect x="175" y="{y+3}" width="450" height="8" rx="4" fill="#30363d"/>',f'<rect x="175" y="{y+3}" width="{450*v/total:.2f}" height="8" rx="4" fill="{accent}"/>',label(695,y+12,f"{100*v/total:.1f}%",12,"#b9c0ca","end")])
 svg.append("</svg>")
-Path("assets/languages.svg").write_text("".join(svg),encoding="utf-8")
+Path("assets/languages-v12.svg").write_text("".join(svg),encoding="utf-8")
+
+svg=start(112)
+svg.extend([f'<rect x="22" y="22" width="4" height="68" rx="2" fill="{accent}"/>',label(42,32,"FEATURED / LINUX",11,accent),label(42,63,"SeqLinux",25,accent,weight="700"),label(42,88,"An Arch-based Linux distribution.",14),label(685,63,"→",24,accent,"end")])
+svg.append("</svg>")
+Path("assets/featured-v12.svg").write_text("".join(svg),encoding="utf-8")
