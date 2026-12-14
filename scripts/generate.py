@@ -35,10 +35,16 @@ try:
     release=f"[{e(rel['tag_name'])}]({rel['html_url']})"
 except HTTPError as ex:
     if ex.code!=404: raise
-lines=["<div align=\"center\">","","![Nik3310 — Developer, Linux enthusiast](assets/profile.svg)","","</div>","","### 01 / Featured project","","**[SeqLinux](https://github.com/SeqLinux/seqlinux)**","","An Arch-based Linux distribution.","",f"Release: {release} · {seq['stargazers_count']} stars","","---","","### 02 / Recent projects",""]
-for r in active[:5]:
-    lines.extend([f"**[{e(r['name'])}]({r['html_url']})**",f"<br>{e(r['description'] or 'Software project')} · {e(r['language'] or 'Mixed languages')}",""])
-lines+=["---","","### 03 / Technologies","","![Languages by source code size](assets/languages.svg)","","<div align=\"center\"><sub>Automatically maintained by AutoProfile</sub></div>",""]
+Path("assets").mkdir(exist_ok=True)
+def link_image(name, url, key):
+    width=max(70,len(name)*9+20)
+    svg=f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="25"><text x="0" y="18" font-family="system-ui,sans-serif" font-size="16" font-weight="600" fill="{accent}">{e(name)} →</text></svg>'
+    Path(f"assets/{key}.svg").write_text(svg,encoding="utf-8")
+    return f'[![{e(name)}](assets/{key}.svg)]({url})'
+lines=["<div align=\"center\">","","![Nik3310 — Developer, Linux enthusiast](assets/profile.svg)","","</div>","","### Featured project","",link_image("SeqLinux",seq["html_url"],"featured"),"","An Arch-based Linux distribution.","",f"Release: {release} · {seq['stargazers_count']} stars","","---","","### Recent projects",""]
+for i,r in enumerate(active[:5]):
+    lines.extend([link_image(r["name"],r["html_url"],f"project-{i}"),"",f"{e(r['description'] or 'Software project')} · {e(r['language'] or 'Mixed languages')}",""])
+lines+=["---","","### Technologies","","![Languages by source code size](assets/languages.svg)","","<div align=\"center\"><sub>Automatically maintained by AutoProfile</sub></div>",""]
 Path("README.md").write_text("\n".join(lines),encoding="utf-8")
 Path("assets").mkdir(exist_ok=True)
 def start(h):
