@@ -4,7 +4,7 @@
 
 [<img width="100%" src="assets/featured-v12.svg" alt="SeqLinux — featured project" />](https://github.com/SeqLinux/seqlinux)
 
-Release: No published release · 0 stars
+Release: No published release · 1 stars
 
 ---
 
